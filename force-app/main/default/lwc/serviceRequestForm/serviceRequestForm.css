@@ -1,0 +1,46 @@
+.form-container {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 25px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.page-title {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 700;
+    color: #003366;
+    margin-bottom: 20px;
+}
+
+.submit-btn {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.banner {
+    background: linear-gradient(90deg, #003366, #0059b3);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.banner h1 {
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+.banner p {
+    font-size: 15px;
+}
+
+lightning-input,
+lightning-textarea,
+lightning-combobox,
+lightning-record-picker {
+    margin-bottom: 15px;
+}

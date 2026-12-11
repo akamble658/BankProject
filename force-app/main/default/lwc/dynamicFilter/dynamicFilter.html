@@ -1,0 +1,45 @@
+<template>
+
+    <lightning-combobox
+        label="Select Object"
+        options={objectOptions}
+        value={selectedObject}
+        onchange={handleObjectChange}>
+    </lightning-combobox>
+
+    <br/>
+
+    <lightning-combobox
+        label="Select Field"
+        options={fieldOptions}
+        value={selectedField}
+        onchange={handleFieldChange}>
+    </lightning-combobox>
+
+    <br/>
+
+    <lightning-input
+        label="Enter Value"
+        value={searchValue}
+        onchange={handleValueChange}>
+    </lightning-input>
+
+    <br/>
+
+    <lightning-button
+        label="Search"
+        variant="brand"
+        onclick={handleSearch}>
+    </lightning-button>
+
+    <br/><br/>
+
+    <template if:true={records}>
+        <template for:each={records} for:item="rec">
+            <p key={rec.Id}>
+                {rec.Name}
+            </p>
+        </template>
+    </template>
+
+</template>

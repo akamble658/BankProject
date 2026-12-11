@@ -1,165 +1,209 @@
 <template>
+
+    <!-- Header -->
     <div class="header">
         <img src={logo} alt="Bank Logo" class="logo"/>
     </div>
 
+    <!-- Navigation -->
     <div class="navbar">
-    <a href="#">🏠 Home</a>
-    <a href="#">👤 Accounts</a>
-    <a href="#">💰 Loans</a>
-    <a href="#">💳 Credit Cards</a>
-    <a href="#">🛠️ Service Requests</a>
-    <a href="#">ℹ️ About Us</a>
-</div>
-
-   <div class="welcome-section">
-    <h1>Welcome to IndianBank</h1>
-
-    <p class="tagline">
-        Secure. Fast. Trusted Banking.
-    </p>
-
-    <p class="description">
-        Manage your accounts, loans, transactions and services in one place.
-    </p>
-</div>
-    
-    <div class="slds-grid slds-wrap slds-gutters slds-p-around_medium">
-
-        <div class="slds-col slds-size_1-of-3">
-            <lightning-card title="🏦 Savings Account">
-                <p class="slds-p-horizontal_small">
-                    Open and manage your savings account easily.
-                </p>
-            </lightning-card>
-        </div>
-
-        <div class="slds-col slds-size_1-of-3">
-            <lightning-card title="💳 Credit Cards">
-                <p class="slds-p-horizontal_small">
-                    Explore premium credit card offers.
-                </p>
-            </lightning-card>
-        </div>
-
-        <div class="slds-col slds-size_1-of-3">
-            <lightning-card title="🏠 Home Loan">
-                <p class="slds-p-horizontal_small">
-                    Get attractive home loan interest rates.
-                </p>
-            </lightning-card>
-        </div>
-
-        <div class="slds-col slds-size_1-of-3 slds-m-top_medium">
-            <lightning-card title="🚗 Vehicle Loan">
-                <p class="slds-p-horizontal_small">
-                    Finance your dream vehicle with ease.
-                </p>
-            </lightning-card>
-        </div>
-
-        <div class="slds-col slds-size_1-of-3 slds-m-top_medium">
-            <lightning-card title="📱 Mobile Banking">
-                <p class="slds-p-horizontal_small">
-                    Access banking services anywhere, anytime.
-                </p>
-            </lightning-card>
-        </div>
-
-        <div class="slds-col slds-size_1-of-3 slds-m-top_medium">
-            <lightning-card title="🔒 Secure Transactions">
-                <p class="slds-p-horizontal_small">
-                    Safe and secure banking experience.
-                </p>
-            </lightning-card>
-        </div>
-
-    </div>
-<div class="slds-grid slds-wrap slds-gutters slds-p-around_large">
-
-    <div class="slds-col slds-size_1-of-3">
-        <lightning-card class="loan-card home-loan">
-            <div class="card-content">
-                <div class="icon">🏠</div>
-                <h2>Home Loan</h2>
-                <p class="rate">Interest Rate: 8.5%</p>
-                <p>Own your dream home with attractive interest rates.</p>
-                <lightning-button
-                    label="Apply Now"
-                    variant="brand">
-                </lightning-button>
-            </div>
-        </lightning-card>
+        <a onclick={handleHome}>🏠 Home</a>
+        <a onclick={handleAccounts}>👤 Accounts</a>
+        <a onclick={handleLoans}>💰 Loans</a>
+        <a onclick={handleCards}>💳 Credit Cards</a>
+        <a onclick={handleBranches}>🏦 Branches</a>
+        <a onclick={handleServiceRequests}>🛠️ Service Requests</a>
+        <a onclick={handleAboutUs}>ℹ️ About Us</a>
     </div>
 
-    <div class="slds-col slds-size_1-of-3">
-        <lightning-card class="loan-card personal-loan">
-            <div class="card-content">
-                <div class="icon">💼</div>
-                <h2>Personal Loan</h2>
-                <p class="rate">Interest Rate: 10.5%</p>
-                <p>Quick approval and flexible repayment options.</p>
-                <lightning-button
-                    label="Apply Now"
-                    variant="brand">
-                </lightning-button>
-            </div>
-        </lightning-card>
-    </div>
+    <!-- HOME PAGE -->
+    <template if:true={isHome}>
 
-    <div class="slds-col slds-size_1-of-3">
-        <lightning-card class="loan-card vehicle-loan">
-            <div class="card-content">
-                <div class="icon">🚗</div>
-                <h2>Vehicle Loan</h2>
-                <p class="rate">Interest Rate: 9.2%</p>
-                <p>Drive your dream car with affordable EMIs.</p>
-                <lightning-button
-                    label="Apply Now"
-                    variant="brand">
-                </lightning-button>
-            </div>
-        </lightning-card>
-    </div>
+        <div class="welcome-section">
+            <h1>Welcome to IndianBank</h1>
 
-</div>
+            <p class="tagline">
+                Secure. Fast. Trusted Banking.
+            </p>
 
-
-
-
-
-<footer class="footer">
-    <div class="footer-container">
-
-        <div class="footer-section">
-            <h3>About Us</h3>
-            <p>
-                IndianBank provides secure and reliable banking
-                services to customers across the country.
+            <p class="description">
+                Manage your accounts, loans, transactions and services in one place.
             </p>
         </div>
 
-        <div class="footer-section">
-            <h3>Privacy Policy</h3>
-            <p>Your data security and privacy are our top priorities.</p>
+        <!-- Banking Services -->
+        <div class="slds-grid slds-wrap slds-gutters slds-p-around_medium">
+
+            <div class="slds-col slds-size_1-of-3">
+                <lightning-card title="🏦 Savings Account">
+                    <p class="slds-p-horizontal_small">
+                        Open and manage your savings account easily.
+                    </p>
+                </lightning-card>
+            </div>
+
+            <div class="slds-col slds-size_1-of-3">
+                <lightning-card title="💳 Credit Cards">
+                    <p class="slds-p-horizontal_small">
+                        Explore premium credit card offers.
+                    </p>
+                </lightning-card>
+            </div>
+
+            <div class="slds-col slds-size_1-of-3">
+                <lightning-card title="🏠 Home Loan">
+                    <p class="slds-p-horizontal_small">
+                        Get attractive home loan interest rates.
+                    </p>
+                </lightning-card>
+            </div>
+
+            <div class="slds-col slds-size_1-of-3 slds-m-top_medium">
+                <lightning-card title="🚗 Vehicle Loan">
+                    <p class="slds-p-horizontal_small">
+                        Finance your dream vehicle with ease.
+                    </p>
+                </lightning-card>
+            </div>
+
+            <div class="slds-col slds-size_1-of-3 slds-m-top_medium">
+                <lightning-card title="📱 Mobile Banking">
+                    <p class="slds-p-horizontal_small">
+                        Access banking services anywhere, anytime.
+                    </p>
+                </lightning-card>
+            </div>
+
+            <div class="slds-col slds-size_1-of-3 slds-m-top_medium">
+                <lightning-card title="🔒 Secure Transactions">
+                    <p class="slds-p-horizontal_small">
+                        Safe and secure banking experience.
+                    </p>
+                </lightning-card>
+            </div>
+
         </div>
 
-        <div class="footer-section">
-            <h3>Contact Information</h3>
-            <p>📞 +91 80070 50396</p>
-            <p>📍 Amravati, Maharashtra</p>
+        <!-- Featured Loan Offers -->
+        <div class="slds-grid slds-wrap slds-gutters slds-p-around_large">
+
+            <div class="slds-col slds-size_1-of-3">
+                <lightning-card title="🏠 Home Loan">
+                    <div class="card-content">
+                        <p class="rate">Interest Rate: 8.5%</p>
+                        <p>Own your dream home with attractive interest rates.</p>
+                        <lightning-button
+                            label="Apply Now"
+                            variant="brand">
+                        </lightning-button>
+                    </div>
+                </lightning-card>
+            </div>
+
+            <div class="slds-col slds-size_1-of-3">
+                <lightning-card title="💼 Personal Loan">
+                    <div class="card-content">
+                        <p class="rate">Interest Rate: 10.5%</p>
+                        <p>Quick approval and flexible repayment options.</p>
+                        <lightning-button
+                            label="Apply Now"
+                            variant="brand">
+                        </lightning-button>
+                    </div>
+                </lightning-card>
+            </div>
+
+            <div class="slds-col slds-size_1-of-3">
+                <lightning-card title="🚗 Vehicle Loan">
+                    <div class="card-content">
+                        <p class="rate">Interest Rate: 9.2%</p>
+                        <p>Drive your dream car with affordable EMIs.</p>
+                        <lightning-button
+                            label="Apply Now"
+                            variant="brand">
+                        </lightning-button>
+                    </div>
+                </lightning-card>
+            </div>
+
         </div>
 
-        <div class="footer-section">
-            <h3>Support Email</h3>
-            <p>✉ support@indianbank.com</p>
+    </template>
+
+
+    <!-- BRANCH PAGE -->
+    <template if:true={isBranches}>
+        <c-branch-list></c-branch-list>
+    </template>
+    
+    
+
+    <template if:true={isServiceRequest}>
+        <c-service-request-form></c-service-request-form>
+    </template>
+
+    <template if:true={isAccounts}>
+       <c-customer-form></c-customer-form>
+    </template>
+
+    <template if:true={isAboutUs}>
+        <c-about-us></c-about-us>
+    </template>
+<!--
+
+    
+    <template if:true={isLoans}>
+        <c-loan-list></c-loan-list>
+    </template>
+
+    
+    <template if:true={isCards}>
+        <c-credit-card-list></c-credit-card-list>
+    </template>
+
+   
+
+
+   
+    
+  -->
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <div class="footer-section">
+                <h3>About Us</h3>
+                <p>
+                    IndianBank provides secure and reliable banking
+                    services to customers across the country.
+                </p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Privacy Policy</h3>
+                <p>
+                    Your data security and privacy are our top priorities.
+                </p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contact Information</h3>
+                <p>📞 +91 8007050396</p>
+                <p>📍 Amravati, Maharashtra</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Support Email</h3>
+                <p>✉ support@indianbank.com</p>
+            </div>
+
         </div>
 
-    </div>
+        <div class="copyright">
+            © 2026 IndianBank. All Rights Reserved.
+        </div>
 
-    <div class="copyright">
-        © 2026 IndianBank. All Rights Reserved.
-    </div>
-</footer>
+    </footer>
 
 </template>

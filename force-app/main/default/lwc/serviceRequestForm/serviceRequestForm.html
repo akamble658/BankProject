@@ -1,0 +1,40 @@
+<template>
+
+    <div class="form-container">
+
+        <div class="banner">
+            <h1>Service Request Portal</h1>
+            <p>Raise and track your banking service requests</p>
+        </div>
+
+        <div class="page-title">
+            Create New Service Request
+        </div>
+
+        <lightning-record-picker
+            label="Customer"
+            object-api-name="Customer__c">
+        </lightning-record-picker>
+
+        <lightning-input
+            label="Subject">
+        </lightning-input>
+
+        <lightning-textarea
+            label="Description">
+        </lightning-textarea>
+
+        <lightning-combobox
+            label="Priority">
+        </lightning-combobox>
+
+        <div class="submit-btn">
+            <lightning-button
+                label="Submit Request"
+                variant="brand">
+            </lightning-button>
+        </div>
+
+    </div>
+
+</template>

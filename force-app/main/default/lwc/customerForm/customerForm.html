@@ -1,0 +1,112 @@
+<template>
+
+    <div class="customer-container">
+
+        <div class="banner">
+            <h1>Create Customer</h1>
+            <p>Register a new customer in Indian Bank</p>
+        </div>
+
+        <lightning-card>
+
+            <div class="form-container">
+
+                <lightning-record-edit-form
+                    object-api-name="Customer__c"
+                    onsuccess={handleSuccess}>
+
+                    <lightning-messages></lightning-messages>
+
+                    <div class="slds-grid slds-wrap slds-gutters">
+
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="First_Name__c"></lightning-input-field>
+                        </div>
+
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="Middle_Name__c"></lightning-input-field>
+                        </div>
+
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="Last_Name__c"></lightning-input-field>
+                        </div>
+
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="Date_Of_Birth__c"></lightning-input-field>
+                        </div>
+
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="Gender__c"></lightning-input-field>
+                        </div>
+
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="Occupation__c"></lightning-input-field>
+                        </div>
+
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="Mobile__c"></lightning-input-field>
+                        </div>
+
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="Email__c"></lightning-input-field>
+                        </div>
+
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="Address__c"></lightning-input-field>
+                        </div>
+
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="PAN_Number__c"></lightning-input-field>
+                        </div>
+
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="Aadhar_Number__c"></lightning-input-field>
+                        </div>
+
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="Annual_Income__c"></lightning-input-field>
+                        </div>
+
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="Customer_Type__c"></lightning-input-field>
+                        </div>
+
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="Customer_Status__c"></lightning-input-field>
+                        </div>
+
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="KYC_Status__c"></lightning-input-field>
+                        </div>
+
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="City__c"></lightning-input-field>
+                        </div>
+
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="State__c"></lightning-input-field>
+                        </div>
+
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="Country__c"></lightning-input-field>
+                        </div>
+
+                    </div>
+
+                    <div class="button-section">
+                        <lightning-button
+                            type="submit"
+                            variant="brand"
+                            label="Create Customer">
+                        </lightning-button>
+                    </div>
+
+                </lightning-record-edit-form>
+
+            </div>
+
+        </lightning-card>
+
+    </div>
+
+</template>

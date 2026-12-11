@@ -1,0 +1,59 @@
+<template>
+
+    <div class="page-header">
+        <h1>🏦 IndianBank Branch Network</h1>
+        <p>Find your nearest branch and banking services.</p>
+    </div>
+
+    <div class="slds-grid slds-wrap slds-gutters">
+
+        <template for:each={branches} for:item="branch">
+
+            <div
+                key={branch.Id}
+                class="slds-col slds-size_1-of-3 slds-p-around_small">
+
+                <div class="branch-tile">
+
+                    <div class="tile-header">
+                        <div class="branch-icon">🏦</div>
+                    </div>
+
+                    <h2>{branch.Name}</h2>
+
+                    <div class="detail-row">
+                        <span>🏷️ Branch Code</span>
+                        <span>{branch.Branch_Code__c}</span>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>📍 Address</span>
+                        <span>{branch.Address__c}</span>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>🌎 State</span>
+                        <span>{branch.State__c}</span>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>📞 Phone</span>
+                        <span>{branch.Phone__c}</span>
+                    </div>
+
+                    <div class="button-section">
+                        <lightning-button
+                            label="View Details"
+                            variant="brand">
+                        </lightning-button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </template>
+
+    </div>
+
+</template>
