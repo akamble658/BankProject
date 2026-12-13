@@ -14,6 +14,7 @@
         <a onclick={handleBranches}>🏦 Branches</a>
         <a onclick={handleServiceRequests}>🛠️ Service Requests</a>
         <a onclick={handleAboutUs}>ℹ️ About Us</a>
+        <a onclick={handleLogin}>🔑 login</a>
     </div>
 
     <!-- HOME PAGE -->
@@ -87,7 +88,7 @@
         <!-- Featured Loan Offers -->
         <div class="slds-grid slds-wrap slds-gutters slds-p-around_large">
 
-            <div class="slds-col slds-size_1-of-3">
+            <div class="slds-col slds-size_1-of-4">
                 <lightning-card title="🏠 Home Loan">
                     <div class="card-content">
                         <p class="rate">Interest Rate: 8.5%</p>
@@ -100,7 +101,7 @@
                 </lightning-card>
             </div>
 
-            <div class="slds-col slds-size_1-of-3">
+            <div class="slds-col slds-size_1-of-4">
                 <lightning-card title="💼 Personal Loan">
                     <div class="card-content">
                         <p class="rate">Interest Rate: 10.5%</p>
@@ -113,7 +114,7 @@
                 </lightning-card>
             </div>
 
-            <div class="slds-col slds-size_1-of-3">
+            <div class="slds-col slds-size_1-of-4">
                 <lightning-card title="🚗 Vehicle Loan">
                     <div class="card-content">
                         <p class="rate">Interest Rate: 9.2%</p>
@@ -123,6 +124,25 @@
                             variant="brand">
                         </lightning-button>
                     </div>
+                </lightning-card>
+            </div>
+
+            <div class="slds-col slds-size_1-of-4">
+                <lightning-card title="📊 EMI Calculator">
+                      <div class="card-content">
+
+            <p class="rate">Easy EMI Calculation</p>
+
+            <p>
+                Calculate your monthly EMI, total interest,
+                and repayment amount instantly.
+            </p>
+            <lightning-button
+                label="Calculate EMI"
+                variant="brand"
+                onclick={handleEMIClick}>
+            </lightning-button>
+                 </div>
                 </lightning-card>
             </div>
 
@@ -149,6 +169,77 @@
     <template if:true={isAboutUs}>
         <c-about-us></c-about-us>
     </template>
+
+    <template if:true={isLogin}>
+        <c-log-in></c-log-in>
+    </template>
+
+   
+    <template if:true={showEMIPopup}>
+    <section
+        role="dialog"
+        tabindex="-1"
+        class="slds-modal slds-fade-in-open">
+
+        <div class="slds-modal__container">
+
+            <header class="slds-modal__header">
+                <h2 class="slds-text-heading_medium">
+                    📊 EMI Calculator
+                </h2>
+            </header>
+
+            <div class="slds-modal__content slds-p-around_medium">
+
+                <lightning-input
+                    label="Loan Amount"
+                    type="number"
+                    value={loanAmount}
+                    onchange={handleLoanAmount}>
+                </lightning-input>
+
+                <lightning-input
+                    label="Interest Rate (%)"
+                    type="number"
+                    value={interestRate}
+                    onchange={handleInterestRate}>
+                </lightning-input>
+
+                <lightning-input
+                    label="Tenure (Years)"
+                    type="number"
+                    value={tenure}
+                    onchange={handleTenure}>
+                </lightning-input>
+
+                <div class="slds-m-top_medium">
+                    <lightning-button
+                        label="Calculate"
+                        variant="brand"
+                        onclick={calculateEMI}>
+                    </lightning-button>
+                </div>
+
+                <div class="slds-box slds-m-top_medium">
+                    <p><b>Monthly EMI:</b> ₹ {emi}</p>
+                    <p><b>Total Interest:</b> ₹ {totalInterest}</p>
+                    <p><b>Total Payment:</b> ₹ {totalAmount}</p>
+                </div>
+
+            </div>
+
+            <footer class="slds-modal__footer">
+                <lightning-button
+                    label="Close"
+                    onclick={closePopup}>
+                </lightning-button>
+            </footer>
+
+        </div>
+    </section>
+
+    <div class="slds-backdrop slds-backdrop_open"></div>
+</template>
 <!--
 
     
@@ -207,3 +298,9 @@
     </footer>
 
 </template>
+
+
+
+
+
+

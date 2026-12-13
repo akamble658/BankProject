@@ -25,9 +25,8 @@ implements Queueable, Database.AllowsCallouts {
         for(Customer__c cust : customerList) {
 
             HttpRequest req = new HttpRequest();
-
-            // Replace with Named Credential in real projects
-            req.setEndpoint('https://webhook.site/c558c7c2-1ba3-4c53-8527-a4e9de9ddb33');
+         //   req.setEndpoint('https://webhook.site/c558c7c2-1ba3-4c53-8527-a4e9de9ddb33');
+            req.setEndpoint('https://webhook.site/d957d1ea-a645-46d3-939c-075f976ee238');
             req.setMethod('POST');
             Map<String, Object> payload =
                 new Map<String, Object>();

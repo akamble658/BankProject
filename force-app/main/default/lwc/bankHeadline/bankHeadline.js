@@ -37,6 +37,10 @@ export default class BankHeadline extends LightningElement {
         this.currentPage = 'aboutUs';
     }
 
+    handleLogin() {
+        this.currentPage = 'login';
+    }
+
     handleInterestCalculator() {
         this.currentPage = 'interestCalculator';
     }
@@ -90,4 +94,56 @@ export default class BankHeadline extends LightningElement {
     get isDmatAccount() {
         return this.currentPage === 'dmatAccount';
     }
+
+    get isLogin() {
+        return this.currentPage === 'login';
+    }
+
+    showEMIPopup = false;
+    loanAmount = 0;
+    interestRate = 0;
+    tenure = 0;
+
+    emi;
+    totalInterest;
+    totalAmount;
+
+    handleEMIClick() {
+        this.showEMIPopup = true;
+    }
+
+    closePopup() {
+        this.showEMIPopup = false;
+    }
+
+    handleLoanAmount(event) {
+        this.loanAmount = event.target.value;
+    }
+
+    handleInterestRate(event) {
+        this.interestRate = event.target.value;
+    }
+
+    handleTenure(event) {
+        this.tenure = event.target.value;
+    }
+
+    calculateEMI() {
+
+        const P = Number(this.loanAmount);
+        const R = Number(this.interestRate) / 12 / 100;
+        const N = Number(this.tenure) * 12;
+
+        const emiAmount =
+            (P * R * Math.pow(1 + R, N)) /
+            (Math.pow(1 + R, N) - 1);
+
+        const totalPayment = emiAmount * N;
+        const interest = totalPayment - P;
+
+        this.emi = emiAmount.toFixed(2);
+        this.totalInterest = interest.toFixed(2);
+        this.totalAmount = totalPayment.toFixed(2);
+    }
+    
 }

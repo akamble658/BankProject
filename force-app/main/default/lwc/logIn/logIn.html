@@ -1,0 +1,41 @@
+<template>
+    <div class="login-container">
+
+        <div class="page-header">
+            <h1>🔑Indian Bank Login</h1>
+            <p>Secure access to your banking services</p>
+        </div>
+
+        <div class="login-card">
+
+            <lightning-input
+                label="Username"
+                value={username}
+                onchange={handleUsername}>
+            </lightning-input>
+
+            <lightning-input
+                type="password"
+                label="Password"
+                value={password}
+                onchange={handlePassword}>
+            </lightning-input>
+
+            <div class="button-section">
+                <lightning-button
+                    label="Login"
+                    variant="brand"
+                    onclick={handleLogin}>
+                </lightning-button>
+            </div>
+
+            <template if:true={message}>
+                <div class="message-box">
+                    {message}
+                </div>
+            </template>
+
+        </div>
+
+    </div>
+</template>
